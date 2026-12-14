@@ -1,0 +1,370 @@
+@font-face {
+  font-family: Alexandria;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/alexandria-ar.woff2") format("woff2");
+}
+@font-face {
+  font-family: Alexandria;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/alexandria-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+
+:root {
+  --brand: #304c9e;
+  --dark: #142f70;
+  --navy: #102960;
+  --warm: #f86b1b;
+  --glow: #ff8a20;
+  --copy: #475977;
+  --gutter: max(5.9vw, 1.4rem);
+}
+* {box-sizing: border-box}
+html {background: white; -webkit-text-size-adjust: 100%}
+body {
+  margin: 0;
+  font: 400 1rem/1.8 Alexandria, Tahoma, Arial, sans-serif;
+  color: var(--navy);
+  cursor: pointer;
+}
+a {color: inherit; text-decoration: none; -webkit-tap-highlight-color: #304c9e17}
+a:focus-visible {outline: 3px solid var(--warm); outline-offset: 5px}
+h1,h2,h3,p,ul {margin: 0}
+h1,h2,h3 {text-wrap: balance}
+h2 {font-size: clamp(1.8rem, 2.6vw, 2.6rem); font-weight: 780; line-height: 1.5; color: var(--dark)}
+h3 {font-size: clamp(1.13rem, 1.5vw, 1.35rem); line-height: 1.6; font-weight: 730; color: var(--dark)}
+p {text-wrap: pretty; color: var(--copy); line-height: 1.95}
+img, svg {display: block}
+img {height: auto; max-width: 100%}
+.wrap {width: min(calc(100% - var(--gutter) * 2), 77rem); margin-inline: auto}
+.symbols {width: 0; height: 0; position: absolute; overflow: hidden}
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.bar-inner, .brand, .contact, .phone, .button, .wordmark small, .location, .price, .arrival li {
+  display: flex;
+  align-items: center;
+}
+.topbar {position: relative; z-index: 2; background: white}
+.bar-inner {justify-content: space-between; min-height: 5.4rem; padding: .75rem 0; gap: 1rem}
+.brand {gap: .6rem; font-weight: 830; font-size: 1.55rem; line-height: 1.45; color: var(--brand)}
+.brand img {width: 1.76em}
+.wordmark {display: grid; gap: .12em; white-space: nowrap}
+.wordmark b {font-weight: inherit; color: var(--warm)}
+.wordmark small {font-size: .54em; font-weight: 680; gap: .45em; justify-content: center}
+.wordmark small::before,.wordmark small::after {
+  content: "";
+  height: 2px;
+  border-radius: 1px;
+  background: var(--warm);
+  flex: 1;
+}
+.contact {gap: 1.7rem}
+.short-label {display: none}
+.topbar .button {white-space: nowrap}
+.phone {gap: .6rem; font-size: 1rem; font-weight: 630; color: var(--dark); direction: ltr; white-space: nowrap}
+.phone .icon {color: var(--warm); width: 1.25rem; height: 1.25rem}
+.button {
+  display: inline-flex;
+  gap: .64em;
+  justify-content: center;
+  min-height: 3.14rem;
+  padding: .72rem 1.55rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.55;
+  color: white;
+  border-radius: 3rem;
+  transition: background-color .22s, transform .22s, box-shadow .22s;
+}
+.button-blue {background: var(--brand)}
+.button-orange {
+  background: #f26311;
+  padding: .95rem 1.85rem;
+  min-height: 3.7rem;
+  font-size: 1.18rem;
+  font-weight: 730;
+  box-shadow: 0 6px 18px #07275c2b;
+}
+.button .icon {width: 1.34em; height: 1.34em}
+.button-orange:focus-visible {outline-color: white}
+
+/* The Galata Tower stays on the left of the Arabic text. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+  background: #15367a;
+}
+.panorama, .hero::before, .swoop {position: absolute; width: 100%; z-index: -1}
+.panorama {inset: 0; height: 100%; object-fit: cover; object-position: 21% 20%; z-index: -2}
+.hero::before {
+  content: "";
+  inset: 0;
+  background: linear-gradient(270deg, #102b70f7 0%, #15377cda 22%, #16377996 39%, #1534782e 56%, transparent 70%),
+              linear-gradient(0deg, #05225eb0, transparent 25%);
+}
+.hero-content {
+  position: relative;
+  min-height: clamp(31rem, 40.3vw, 43.5rem);
+  display: flex;
+  align-items: center;
+  padding-block: 3rem 4.6rem;
+}
+.pitch {max-width: 51%; position: relative}
+h1 {
+  position: relative;
+  width: fit-content;
+  font-weight: 810;
+  font-size: clamp(3.4rem, 5.33vw, 5.35rem);
+  line-height: 1.28;
+}
+h1::before {
+  content: "";
+  width: 2.5em;
+  height: 1.25em;
+  background: url("assets/route.svg") center / contain no-repeat;
+  position: absolute;
+  right: calc(100% + .23em);
+  top: .12em;
+  opacity: .95;
+}
+h1 span {color: #ff922e}
+.pitch p {
+  font-size: clamp(1.04rem, 1.35vw, 1.26rem);
+  line-height: 1.92;
+  color: #fff;
+  margin: 1.2rem 0 1.65rem;
+  font-weight: 410;
+}
+.location {
+  position: absolute;
+  bottom: clamp(3.5rem, 4.9vw, 5.2rem);
+  left: 0;
+  font-size: .91rem;
+  font-weight: 540;
+  gap: .4em;
+  text-shadow: 0 1px 5px #081e3e, 0 1px 12px #021a3c;
+}
+.location .icon {width: 1.3em; height: 1.3em}
+.swoop {width: 100.2%; left: -.1%; bottom: -1px; height: clamp(1.8rem, 3.3vw, 4rem); z-index: 0}
+
+/* Excursions */
+.trips {padding-block: 2rem clamp(3.1rem, 5vw, 5rem)}
+.center-title {text-align: center; margin-bottom: 2.35rem}
+.center-title span {position: relative}
+.center-title span::after {
+  position: absolute;
+  content: "";
+  width: 102%;
+  left: -4%;
+  bottom: -.39em;
+  height: .26em;
+  border-top: .115em solid var(--glow);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+.cards {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 1.65vw, 1.55rem)}
+.trip {display: block; border-radius: 1.2rem}
+.photo,.car {position: relative; overflow: hidden; border-radius: 1.25rem; isolation: isolate; background: #dee9f3}
+.photo {aspect-ratio: 1.22}
+.photo img, .car img {width: 100%; height: 100%; object-fit: cover; transition: transform .48s cubic-bezier(.25,.65,.35,1)}
+.trip:first-child img {object-position: 68% 50%}
+.price {
+  position: absolute;
+  top: .88rem;
+  left: .88rem;
+  gap: .35rem;
+  border-radius: 1.6rem;
+  padding: .34rem .8rem;
+  background: #fff;
+  box-shadow: 0 2px 11px #17336125;
+  color: var(--dark);
+  font-size: .875rem;
+  font-weight: 520;
+  line-height: 1.45;
+}
+.price bdi {font-weight: 790; font-size: 1.1rem}
+.trip h3 {margin: .85rem 0 .18rem}
+.trip p, .service p {font-size: 1rem; line-height: 1.88}
+
+.season {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  padding-top: 1.4rem;
+  margin-top: 1.85rem;
+  border-top: 1px solid #dfe6f2;
+  color: var(--dark);
+  font-weight: 500;
+}
+.season .icon {width: 1.55rem; height: 1.55rem; color: var(--brand); stroke-width: 1.7}
+
+/* Airport transfers and travel planning */
+.transfer {background: #f1f5fd; padding-block: clamp(2.9rem, 5vw, 5.35rem)}
+.split {display: grid; align-items: center; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem)}
+.arrival h2 span {color: var(--brand)}
+.arrival p {margin: .95rem 0; max-width: 32rem; font-size: 1.06rem}
+.arrival ul {padding: 0; list-style: none; display: grid; gap: .5rem; margin-bottom: 1.65rem}
+.arrival li {gap: .64rem; font-weight: 520}
+.arrival li .icon {color: var(--warm)}
+.car {display: block; aspect-ratio: 1.55; border-radius: 1.5rem}
+.services {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3.5vw; padding-block: clamp(3.5rem, 5.7vw, 5.6rem)}
+.service {display: flex; gap: 1.07rem}
+.service .icon {width: 2.45rem; height: 2.45rem; color: var(--brand); stroke-width: 1.85}
+.service h3 {margin-bottom: .42rem}
+.booking {background: #274698; color: white; overflow: hidden}
+.booking-inner {display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(2.7rem, 4.4vw, 4.6rem); position: relative}
+.booking h2 {color: white}
+.booking p {font-size: 1.055rem; color: white; margin-top: .65rem}
+.booking .button {flex-shrink: 0}
+.bottom {min-height: 7rem}
+.bottom .brand {font-size: 1.38rem}
+.bottom .phone .icon {color: var(--brand); width: 1.4em; height: 1.4em}
+
+@media (hover: hover) {
+  .button:hover {transform: translateY(-2px); box-shadow: 0 7px 17px #0d286123}
+  .button-blue:hover {background: #1b3985}
+  .button-orange:hover {background: #ea5909}
+  .trip:hover img, .car:hover img {transform: scale(1.045)}
+  .trip:hover h3, .service:hover h3, .phone:hover {color: var(--brand)}
+}
+
+@media (min-width: 1800px) {
+  .hero-content {min-height: 39vw}
+}
+@media (max-width: 1060px) {
+  :root {--gutter: 4.65vw}
+  h1::before {width: 1.9em; height: .95em; top: .2em}
+  .pitch {max-width: 54%}
+  .pitch p {font-size: 1rem}
+  .cards {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1.4rem}
+  .photo {aspect-ratio: 1.65}
+  .trip h3 {font-size: 1.32rem}
+  .split {gap: 2rem}
+  .car {aspect-ratio: 1.22}
+  .services {gap: 2rem}
+  .service {display: block}
+  .service .icon {margin-bottom: .75rem}
+  .booking-inner .button {padding-inline: 1.25rem}
+  .booking p,.arrival p {font-size: 1rem}
+}
+@media (max-width: 860px) {
+  .bar-inner {min-height: 4.9rem}
+  .brand {font-size: 1.36rem}
+  .contact {gap: 1.2rem}
+  .phone {font-size: .9rem}
+  .topbar .button {min-height: 2.8rem; padding: .62rem 1.1rem; font-size: .93rem}
+  .panorama {object-position: 12% 20%}
+  .hero-content {min-height: 29rem; padding-block: 3.1rem 4rem}
+  h1 {font-size: 3rem}
+  .wide {display: none}
+  .pitch {max-width: 49%}
+  .hero::before {background: linear-gradient(270deg, #102c71fa, #123478d1 35%, #1335782b 71%, transparent 90%),linear-gradient(0deg, #081e5780, transparent 20%)}
+  .pitch .button {padding: .9rem 1.36rem; min-height: 3.25rem}
+  .split {grid-template-columns: 1fr 1fr}
+  .car {aspect-ratio: 1.23}
+  .arrival h2 {font-size: 1.65rem}
+  .arrival .button {font-size: .96rem; padding: .75rem 1.1rem}
+  .booking-inner {gap: 1.25rem}
+}
+@media (max-width: 700px) {
+  :root {--gutter: max(1.25rem, 5.4vw)}
+  html {scroll-padding-top: 5rem}
+  .topbar {position: sticky; top: 0; box-shadow: 0 1px 9px #142f700c}
+  .bar-inner {min-height: 4.45rem; gap: .55rem; padding-block: .6rem}
+  .contact .phone {display: none}
+  .brand,.bottom .brand {font-size: clamp(1.04rem, 4.5vw, 1.31rem); gap: .38em}
+  .topbar .button {gap: .45em; min-height: 2.62rem; padding: .62rem .98rem; font-size: .879rem}
+  .button .icon {width: 1.35em; height: 1.35em}
+  .panorama {height: clamp(20rem, 82vw, 27rem); object-position: 5.5% 50%}
+  .hero {background: #163679}
+  .hero::before {
+    background: linear-gradient(0deg, #163679 0%, #163679fa 8%, #133679aa 29%, #0e337526 49%, transparent 66%);
+    bottom: auto;
+    height: clamp(20.1rem, 82.1vw, 27.1rem);
+  }
+  .hero-content {text-align: center; min-height: 0; padding-block: clamp(13.4rem, 55vw, 18.6rem) 3.5rem; justify-content: center}
+  .pitch {max-width: 100%}
+  h1 {font-size: clamp(2.25rem, 9.9vw, 3.35rem); margin: auto; line-height: 1.28}
+  h1::before,.location {display: none}
+  .hero-content::before {
+    content: "";
+    position: absolute;
+    top: clamp(2rem, 9vw, 3.7rem);
+    right: 1%;
+    width: min(27vw, 8.5rem);
+    aspect-ratio: 2;
+    background: url("assets/route.svg") center / contain no-repeat;
+  }
+  .season {align-items: flex-start; margin-top: 1.6rem}
+  .season .icon {margin-top: .24rem}
+  .pitch p {font-size: 1rem; line-height: 1.9; margin: .8rem auto 1.25rem; max-width: 26rem; text-wrap: balance}
+  .pitch .button {min-height: 3.35rem; padding: .87rem 1.56rem}
+  .swoop {height: 1.5rem}
+  h2,.arrival h2 {font-size: clamp(1.55rem, 5.55vw, 2rem)}
+  .trips {padding-block: 1.45rem 2.7rem}
+  .center-title {margin-bottom: 1.85rem}
+  .cards {gap: 1.8rem 1rem}
+  .trip h3 {font-size: 1.16rem}
+  .photo {aspect-ratio: 1.27; border-radius: 1rem}
+  .price {padding: .25rem .65rem; top: .65rem; left: .65rem}
+  .price bdi {font-size: 1rem}
+  .split, .services {grid-template-columns: 1fr; gap: 1.75rem}
+  .transfer {padding-block: 2.4rem}
+  .car {grid-row: 1; aspect-ratio: 1.58; max-height: none; border-radius: 1.08rem}
+  .arrival ul {gap: .75rem}
+  .arrival li {align-items: flex-start}
+  .arrival li .icon {margin-top: .28em}
+  .arrival .button {padding: .88rem 1.4rem}
+  .services {padding-block: 2.55rem; gap: 1.6rem}
+  .service {display: flex; gap: .99rem}
+  .service .icon {width: 2.04rem; height: 2.04rem}
+  .service h3 {margin-bottom: .2rem}
+  .booking-inner {flex-direction: column; text-align: center; gap: 1.4rem; padding-block: 2.6rem}
+  .booking p {text-wrap: balance}
+  .booking .button {min-height: 3.3rem; padding: .85rem 1.42rem}
+  .bottom {min-height: 6rem}
+  .bottom .phone {font-size: clamp(.78rem, 3.3vw, .93rem); gap: .43em}
+}
+@media (max-width: 560px) {
+  .cards {grid-template-columns: 1fr}
+  .photo {aspect-ratio: 1.62}
+  .trip h3 {font-size: 1.27rem; margin-block: .73rem .1rem}
+  .price {top: .9rem; left: .9rem; padding: .35rem .8rem}
+  .price bdi {font-size: 1.11rem}
+}
+@media (max-width: 375px) {
+  .button .optional {display: none}
+  .pitch .button, .booking .button {padding-inline: 1.22rem}
+}
+@media (max-width: 365px) {
+  :root {--gutter: .93rem}
+  .topbar .button {padding-inline: .78rem}
+  .topbar .label {display: none}
+  .short-label {display: inline}
+  .bottom {flex-direction: column; padding: 1.4rem; gap: 1.3rem}
+  .bottom .phone {font-size: .95rem}
+}
+@media (max-width: 309px) {
+  .short-label {display: none}
+  .topbar .button {min-width: 2.75rem; padding-inline: .6rem}
+  .brand {font-size: 1rem}
+  .pitch .button,.booking .button {padding-inline: .72rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important}
+}

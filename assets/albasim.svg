@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="193 52 295 423" fill="none">
+  <title>الباسم</title>
+  <defs>
+    <linearGradient id="orange"><stop stop-color="#ffac1e"/><stop offset=".52" stop-color="#ff791a"/><stop offset="1" stop-color="#fb4d17"/></linearGradient>
+    <linearGradient id="case" x2="1" y2="0.2"><stop stop-color="#ff5014"/><stop offset="1" stop-color="#ff9816"/></linearGradient>
+  </defs>
+  <path fill="#304c9e" fill-rule="evenodd" d="M318 115.5c-66 0-120 53.2-120 119.3 0 39.2 35.6 97.6 57.4 135.8 88 10 184-45.4 184-135.8 0-66.1-53.8-119.3-121.4-119.3Zm1 28.5a92 92 0 1 0 0 184 92 92 0 1 0 0-184Z"/>
+  <path d="M271 395l42.7 75.5 66.8-105.9Z" fill="url(#orange)"/>
+  <path d="M407.5 100.7c47 22.6 76.6 66.8 76.6 120.6 0 102.9-125.1 205-244.6 169.6 124.5 3.6 223.8-78.1 223.8-179.7 0-38.2-16.1-77-55.8-110.5Z" fill="#fc5d19"/>
+  <path d="M328 72q1-5 11-5l15.5-9.2q5.5-3 11.4-.8l36 13.2q5 1.6 4 6.7l-8.4 28.5-13-1.4q-7.3 7.7-10-3.3l-36.5-13.7q-7.5 6.5-8.5-4l-3.6-5.1Z" fill="url(#case)"/>
+  <rect width="21" height="40" x="280" y="188" rx="10.5" fill="url(#orange)"/>
+  <rect width="21" height="40" x="338" y="188" rx="10.5" fill="url(#orange)"/>
+  <path d="M274 268q46.3 42 96.5 0" stroke="url(#orange)" stroke-width="12" stroke-linecap="round"/>
+</svg>
